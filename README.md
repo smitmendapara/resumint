@@ -1,4 +1,4 @@
-# Resumently — Resume Scanner & Score Analyzer
+# Resumint — Resume Scanner & Score Analyzer
 
 A free, private, no-sign-up web app that analyzes a PDF resume and returns a
 transparent, deterministic score with actionable recommendations.
@@ -110,7 +110,7 @@ PDF bytes
 - [x] **Phase 7** — Landing page & polish (hero, how-it-works, features, FAQ, footer, `/privacy`, light/dark theme toggle, responsive)
 - [x] **Phase 8** — QA sweep + Vercel deployment docs (`vercel.json` region, env vars, DB setup)
 - [x] **Phase 9** — Persistence & dedup: SHA-256 content addressing, Neon (JSON only), in-memory fallback, engine-version invalidation, 90-day retention
-- [ ] **Phase 10** *(optional)* — Job description matching
+- [x] **Phase 10** — Job description matching (client-side skill matcher, separate relevance score, matched/partial/missing + recommendations)
 
 > **Caching & dedup (Phase 9):** a SHA-256 hash of the uploaded bytes is computed
 > server-side and used as a content fingerprint. Identical re-uploads return the
@@ -145,7 +145,7 @@ which Vercel supports.
 ### 1. Push to GitHub
 
 ```bash
-git add -A && git commit -m "Resumently"
+git add -A && git commit -m "Resumint"
 git branch -M main
 git remote add origin https://github.com/<you>/<repo>.git
 git push -u origin main

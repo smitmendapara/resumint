@@ -29,11 +29,13 @@ describe("ResultsView renders", () => {
       createElement(ResultsView, { result, onReset: () => {} }),
     );
     expect(html).toContain("Your resume analysis");
-    expect(html).toContain("Recommendations");
-    expect(html).toContain("ATS compatibility");
-    expect(html).toContain("Resume content overview");
     expect(html).toContain(String(result.score.overall));
-    expect(html).toContain("john.carter@example.com");
+    // Default tab (Fixes) content is rendered.
+    expect(html).toContain("Recommendations");
+    // Tab triggers for the lazily-rendered tabs exist.
+    expect(html).toContain("Overview");
+    expect(html).toContain("Content");
+    expect(html).toContain("ATS");
   });
 
   it("renders for a fresher without throwing", () => {

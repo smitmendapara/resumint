@@ -146,3 +146,62 @@
     @apply font-sans;
   }
 }
+
+/* Decorative dotted grid that fades out — used behind the hero. */
+.hero-backdrop {
+  background-image: radial-gradient(
+    circle at 1px 1px,
+    var(--border) 1px,
+    transparent 0
+  );
+  background-size: 22px 22px;
+  -webkit-mask-image: radial-gradient(
+    ellipse 60% 55% at 50% 0%,
+    #000 35%,
+    transparent 100%
+  );
+  mask-image: radial-gradient(
+    ellipse 60% 55% at 50% 0%,
+    #000 35%,
+    transparent 100%
+  );
+}
+
+/* Soft glow behind the hero headline. */
+.hero-glow {
+  background: radial-gradient(
+    ellipse 50% 40% at 50% 0%,
+    color-mix(in oklch, var(--foreground) 7%, transparent),
+    transparent 70%
+  );
+}
+
+/* Accordion open/close animation (keyframes referenced by the UI component). */
+@theme {
+  --animate-accordion-down: accordion-down 0.2s ease-out;
+  --animate-accordion-up: accordion-up 0.2s ease-out;
+}
+
+@keyframes accordion-down {
+  from {
+    height: 0;
+  }
+  to {
+    height: var(--radix-accordion-content-height);
+  }
+}
+
+@keyframes accordion-up {
+  from {
+    height: var(--radix-accordion-content-height);
+  }
+  to {
+    height: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-in {
+    animation: none !important;
+  }
+}

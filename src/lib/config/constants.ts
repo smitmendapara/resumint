@@ -6,7 +6,7 @@
  * on validation rules — see Phase 2).
  */
 
-export const APP_NAME = "Resumently";
+export const APP_NAME = "Resumint";
 
 export const APP_DESCRIPTION =
   "Get a detailed resume analysis, identify improvement opportunities, and make your resume stronger before applying for your next opportunity.";
