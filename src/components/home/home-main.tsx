@@ -12,6 +12,8 @@ import {
 import { Container } from "@/components/layout/container";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
+import { Textarea } from "@/components/ui/textarea";
+import { Label } from "@/components/ui/label";
 import { ResumeUploader } from "@/components/upload/resume-uploader";
 import { ScanProgress } from "@/components/scan/scan-progress";
 import { ResultsView } from "@/components/results/results-view";
@@ -32,7 +34,13 @@ export function HomeMain() {
   if (!scan) return null;
 
   if (scan.status === "done" && scan.result) {
-    return <ResultsView result={scan.result} onReset={scan.reset} />;
+    return (
+      <ResultsView
+        result={scan.result}
+        onReset={scan.reset}
+        initialJd={scan.jobDescription}
+      />
+    );
   }
 
   const uploadCard =
@@ -66,7 +74,21 @@ export function HomeMain() {
         </div>
       </div>
     ) : (
-      <ResumeUploader onScan={scan.scan} />
+      <div className="space-y-5">
+        <ResumeUploader onScan={scan.scan} />
+        <div className="border-border/70 space-y-2 border-t pt-4">
+          <Label htmlFor="jd-input" className="text-xs font-medium">
+            Optional — add a job description to also get a match score
+          </Label>
+          <Textarea
+            id="jd-input"
+            value={scan.jobDescription}
+            onChange={(e) => scan.setJobDescription(e.target.value)}
+            placeholder="Paste a job description here (optional). We'll show how well your resume matches it in the results."
+            className="min-h-20 resize-y text-sm"
+          />
+        </div>
+      </div>
     );
 
   return (

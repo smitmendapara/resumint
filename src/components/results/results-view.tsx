@@ -103,9 +103,11 @@ function CountBadge({
 export function ResultsView({
   result,
   onReset,
+  initialJd = "",
 }: {
   result: AnalysisResult;
   onReset: () => void;
+  initialJd?: string;
 }) {
   const { score, content, ats, meta, profile } = result;
   const warnings = score.issues.filter((i) => i.severity === "warning").length;
@@ -195,7 +197,7 @@ export function ResultsView({
 
         <TabsContent value="jobmatch">
           <Section title="Job description match">
-            <JobMatch content={content} />
+            <JobMatch content={content} initialJd={initialJd} />
           </Section>
         </TabsContent>
 

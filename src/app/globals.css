@@ -145,6 +145,15 @@
   html {
     @apply font-sans;
   }
+  /* Tailwind v4 resets interactive elements to the default arrow — restore the
+     pointer cursor on things that are actually clickable. */
+  button:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]),
+  [role="tab"],
+  label[for],
+  summary {
+    cursor: pointer;
+  }
 }
 
 /* Decorative dotted grid that fades out — used behind the hero. */

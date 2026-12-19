@@ -17,7 +17,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { matchJobDescription } from "@/lib/jd/match";
 import { toneForNormalized, TONE_BAR, TONE_TEXT } from "@/components/results/tone";
 
-const MIN_JD_LENGTH = 40;
+const MIN_JD_LENGTH = 15;
 
 function SkillGroup({
   title,
@@ -62,9 +62,20 @@ function SkillGroup({
   );
 }
 
-export function JobMatch({ content }: { content: ExtractedContent }) {
-  const [jd, setJd] = React.useState("");
-  const [result, setResult] = React.useState<JdMatchResult | null>(null);
+export function JobMatch({
+  content,
+  initialJd = "",
+}: {
+  content: ExtractedContent;
+  initialJd?: string;
+}) {
+  const [jd, setJd] = React.useState(initialJd);
+  // Auto-run during render (no effect) when a JD was provided at upload time.
+  const [result, setResult] = React.useState<JdMatchResult | null>(() =>
+    initialJd.trim().length >= MIN_JD_LENGTH
+      ? matchJobDescription(initialJd, content)
+      : null,
+  );
 
   const canMatch = jd.trim().length >= MIN_JD_LENGTH;
 
@@ -101,10 +112,17 @@ export function JobMatch({ content }: { content: ExtractedContent }) {
             <Lock className="size-3.5" aria-hidden />
             Analyzed in your browser — the job description is never uploaded.
           </p>
-          <Button onClick={run} disabled={!canMatch}>
-            <Sparkles aria-hidden />
-            Check match
-          </Button>
+          <div className="flex items-center gap-2">
+            {jd.trim().length > 0 && !canMatch ? (
+              <span className="text-muted-foreground/80 text-xs">
+                Paste a bit more to check
+              </span>
+            ) : null}
+            <Button onClick={run} disabled={!canMatch}>
+              <Sparkles aria-hidden />
+              Check match
+            </Button>
+          </div>
         </div>
       </div>
 
